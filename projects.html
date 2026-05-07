@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | TAIWRC</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-blue: #00f2ff;
+            --engine-orange: #ff6b00;
+            --secure-red: #ff3e3e;
+            --status-green: #00ff9d;
+            --bg-deep: #05070a;
+            --panel-border: rgba(0, 242, 255, 0.15);
+            --text-dim: #64748b;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-deep);
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            background-image: linear-gradient(rgba(0, 242, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 242, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Navbar */
+        .modern-nav {
+            position: fixed; top: 0; width: 100%;
+            background: rgba(5, 7, 10, 0.9);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--panel-border);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px; margin: 0 auto;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0.8rem 2rem;
+        }
+
+        .brand {
+            font-family: 'JetBrains Mono', monospace; font-size: 1.6rem; font-weight: 700;
+            text-decoration: none; color: white; letter-spacing: -1px;
+        }
+
+        .brand span { color: var(--neon-blue); font-size: 0.85rem; margin-left: 8px; }
+
+        .nav-links { display: flex; gap: 1rem; align-items: center; }
+
+        .nav-item {
+            font-family: 'JetBrains Mono', monospace; text-decoration: none;
+            color: var(--text-dim); font-size: 0.75rem; padding: 8px 12px;
+            text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-item:hover, .nav-item.active { color: var(--neon-blue); }
+        .nav-item::before { content: '['; position: absolute; left: -2px; opacity: 0; transition: all 0.2s; color: var(--neon-blue); }
+        .nav-item::after { content: ']'; position: absolute; right: -2px; opacity: 0; transition: all 0.2s; color: var(--neon-blue); }
+        .nav-item:hover::before, .nav-item.active::before { opacity: 1; left: 2px; }
+        .nav-item:hover::after, .nav-item.active::after { opacity: 1; right: 2px; }
+
+        .secure-link::after {
+            content: 'RESTRICTED'; position: absolute; top: -8px; left: 50%;
+            transform: translateX(-50%); font-size: 0.5rem; color: var(--secure-red); opacity: 0.7;
+        }
+
+        .cta { border: 1px solid var(--engine-orange); color: var(--engine-orange) !important; }
+        .cta:hover { background: var(--engine-orange); color: var(--bg-deep) !important; }
+
+        /* Projects Layout */
+        .page-content { padding: 150px 20px 100px; max-width: 1200px; margin: 0 auto; }
+
+        .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; margin-top: 50px; }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--panel-border);
+            padding: 0; overflow: hidden; transition: 0.3s;
+            display: flex; flex-direction: column;
+        }
+
+        .project-card:hover { border-color: var(--neon-blue); box-shadow: 0 0 20px rgba(0, 242, 255, 0.1); }
+
+        .card-header { background: rgba(0, 242, 255, 0.05); padding: 15px; border-bottom: 1px solid var(--panel-border); display: flex; justify-content: space-between; align-items: center; }
+
+        .card-header h3 { font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; margin: 0; color: var(--neon-blue); }
+
+        /* Status Indicators */
+        .status-pill { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; padding: 2px 8px; border-radius: 2px; text-transform: uppercase; }
+        .status-completed { color: var(--status-green); border: 1px solid var(--status-green); }
+        .status-midway { color: var(--engine-orange); border: 1px solid var(--engine-orange); }
+        .status-build { color: var(--neon-blue); border: 1px solid var(--neon-blue); }
+        .status-idea { color: var(--text-dim); border: 1px solid var(--text-dim); }
+
+        .card-body { padding: 25px; flex-grow: 1; }
+        .card-body p { color: var(--text-dim); line-height: 1.6; font-size: 0.9rem; margin-bottom: 20px; }
+
+        .tech-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+        .tag { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; background: rgba(255, 255, 255, 0.05); padding: 3px 8px; border: 1px solid var(--panel-border); color: #cbd5e1; }
+
+        .sys-footer { text-align: center; margin-top: 100px; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--text-dim); }
+    </style>
+</head>
+<body>
+    <nav class="modern-nav">
+        <div class="nav-container">
+            <a href="index.html" class="brand">TAIWRC<span>_R&R</span></a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-item">Home</a>
+                <a href="about.html" class="nav-item">About Us</a>
+                <a href="projects.html" class="nav-item active">Our Projects</a>
+                <a href="tip.html" class="nav-item secure-link">TIP</a>
+                <a href="avionics.html" class="nav-item">Avionics</a>
+                <a href="inquiry.html" class="nav-item cta">Inquiry</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="page-content">
+        <div style="border-left: 4px solid var(--neon-blue); padding-left: 20px;">
+            <p style="font-family: 'JetBrains Mono', monospace; color: var(--neon-blue); margin: 0;">// REGISTRY: MISSION_DATA</p>
+            <h2 style="font-size: 3rem; margin: 0; letter-spacing: -2px;">PROJECT_LOGS</h2>
+        </div>
+
+        <div class="project-grid">
+            
+            <!-- Project 1 -->
+            <div class="project-card">
+                <div class="card-header">
+                    <h3>MOTION_DETECT_HOME</h3>
+                    <span class="status-pill status-completed">COMPLETED</span>
+                </div>
+                <div class="card-body">
+                    <p>Integrated motion sensing unit for home security and automation. Optimized for zero-latency detection and low power consumption.</p>
+                    <div class="tech-tags">
+                        <span class="tag">SENSORS</span><span class="tag">HOME_AUTO</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card">
+                <div class="card-header">
+                    <h3>GESTURE_RGB_SOLAR</h3>
+                    <span class="status-pill status-midway">MIDWAY</span>
+                </div>
+                <div class="card-body">
+                    <p>Solar-powered RGB LED system utilizing smart gesture recognition for contact-less control. Currently in integration phase.</p>
+                    <div class="tech-tags">
+                        <span class="tag">PHOTOVOLTAIC</span><span class="tag">RGB_LOGIC</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-card">
+                <div class="card-header">
+                    <h3>MACH_1.9_ROCKET</h3>
+                    <span class="status-pill status-idea">IDEA</span>
+                </div>
+                <div class="card-body">
+                    <p>Target: 74km Altitude. High-supersonic suborbital platform designed for upper atmosphere research. Feasibility study in progress.</p>
+                    <div class="tech-tags">
+                        <span class="tag">AEROSPACE</span><span class="tag">PROPULSION</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 4 -->
+            <div class="project-card">
+                <div class="card-header">
+                    <h3>HWH-NDLS_RAJDHANI_HO</h3>
+                    <span class="status-pill status-build">BUILD</span>
+                </div>
+                <div class="card-body">
+                    <p>Fully functional WAP-5 locomotive on a Gaya route. Scale modeling includes NDLS, CNB, GAYA, and HWH stations with full OHE integration.</p>
+                    <div class="tech-tags">
+                        <span class="tag">RAIL_MODELING</span><span class="tag">OHE_SYSTEMS</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <footer class="sys-footer">
+            PROJECT_DB UPDATED: 2026 // NODE: TAIWRC_CORE // CLASS 7 DEPLOYMENT
+        </footer>
+    </main>
+</body>
+</html>

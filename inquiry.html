@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inquiry | TAIWRC Uplink</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --neon-blue: #00f2ff; --engine-orange: #ff6b00; --bg-deep: #05070a; --panel-border: rgba(0, 242, 255, 0.15); }
+        body { margin: 0; background-color: var(--bg-deep); color: #e2e8f0; font-family: 'Inter', sans-serif; background-image: linear-gradient(rgba(0, 242, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 242, 255, 0.03) 1px, transparent 1px); background-size: 40px 40px; }
+        
+        .modern-nav { position: fixed; top: 0; width: 100%; background: rgba(5, 7, 10, 0.9); backdrop-filter: blur(15px); border-bottom: 1px solid var(--panel-border); z-index: 1000; }
+        .nav-container { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; padding: 0.8rem 2rem; }
+        .brand { font-family: 'JetBrains Mono', monospace; font-size: 1.6rem; font-weight: 700; text-decoration: none; color: white; }
+        .nav-links { display: flex; gap: 1rem; align-items: center; }
+        .nav-item { font-family: 'JetBrains Mono', monospace; text-decoration: none; color: #64748b; font-size: 0.75rem; padding: 8px 12px; text-transform: uppercase; }
+        .nav-item:hover, .nav-item.active { color: var(--neon-blue); }
+
+        .page-content { padding: 150px 20px 100px; max-width: 600px; margin: 0 auto; }
+        .contact-form { background: rgba(255,255,255,0.02); border: 1px solid var(--panel-border); padding: 40px; border-radius: 4px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .contact-form h2 { font-family: 'JetBrains Mono', monospace; color: var(--neon-blue); font-size: 1.5rem; margin-top: 0; border-left: 3px solid var(--neon-blue); padding-left: 15px; }
+        
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; margin-bottom: 8px; color: #64748b; letter-spacing: 1px; }
+        .form-group input, .form-group textarea {
+            width: 100%; background: #0a0c10; border: 1px solid var(--panel-border);
+            padding: 15px; color: white; font-family: 'Inter', sans-serif; border-radius: 4px; outline: none; box-sizing: border-box; transition: 0.2s;
+        }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--neon-blue); background: #11141b; }
+
+        .submit-btn { width: 100%; background: var(--engine-orange); color: white; border: none; padding: 18px; font-family: 'JetBrains Mono', monospace; font-weight: bold; cursor: pointer; transition: 0.3s; clip-path: polygon(0 0, 95% 0, 100% 25%, 100% 100%, 5% 100%, 0 75%); }
+        .submit-btn:hover { background: #e05e00; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(255, 107, 0, 0.3); }
+        
+        .footer-note { margin-top: 25px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: var(--text-dim); }
+    </style>
+</head>
+<body>
+    <nav class="modern-nav">
+        <div class="nav-container">
+            <a href="index.html" class="brand">TAIWRC</a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-item">Home</a>
+                <a href="about.html" class="nav-item">About Us</a>
+                <a href="projects.html" class="nav-item">Our Projects</a>
+                <a href="tip.html" class="nav-item">TIP</a>
+                <a href="avionics.html" class="nav-item">Avionics</a>
+                <a href="inquiry.html" class="nav-item active">Inquiry</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="page-content">
+        <div class="contact-form">
+            <h2>COMM_UPLINK_01</h2>
+            <p style="font-size: 0.75rem; color: #64748b; margin-bottom: 30px;">Initialize direct transmission to TAIWRC Command Center.</p>
+            
+            <form action="https://formspree.io/f/xaqvjzro" method="POST">
+                <div class="form-group">
+                    <label>IDENTIFICATION (FULL NAME)</label>
+                    <input type="text" name="name" placeholder="User Identification..." required>
+                </div>
+                
+                <div class="form-group">
+                    <label>RESPONSE_CHANNEL (EMAIL)</label>
+                    <input type="email" name="_replyto" placeholder="secure_address@domain.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label>MESSAGE_PAYLOAD (INQUIRY)</label>
+                    <textarea name="message" rows="5" placeholder="Enter transmission details..." required></textarea>
+                </div>
+
+                <input type="text" name="_gotcha" style="display:none">
+                <input type="hidden" name="_subject" value="[TAIWRC] Mission Inquiry Received">
+
+                <button type="submit" class="submit-btn">EXECUTE_SEND</button>
+            </form>
+            <div class="footer-note">STATUS: ENCRYPTED // END-TO-END VERIFIED</div>
+        </div>
+    </main>
+</body>
+</html>
